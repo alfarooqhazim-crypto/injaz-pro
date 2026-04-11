@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنجاز برو - حلول تقنية ومكتبية متكاملة</title>
+    <meta name="description" content="إنجاز برو: تصميم مواقع، برامج سطح مكتب، تطبيقات APK، خدمات Excel، طباعة وتصميم. خبرة وجودة عالية بأسعار تنافسية.">
+    <!-- Bootstrap 5 RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --secondary: #ec4899;
+            --accent: #14b8a6;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --blur-amount: 12px;
+            --body-bg: radial-gradient(circle at 10% 20%, #1e1b4b, #0f172a);
+            --text-color: #e2e8f0;
+            --heading-color: #ffffff;
+            --muted-color: rgba(255, 255, 255, 0.7);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--body-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--blur-amount));
+            -webkit-backdrop-filter: blur(var(--blur-amount));
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+        .navbar {
+            background: rgba(15, 23, 42, 0.4) !important;
+            backdrop-filter: blur(var(--blur-amount));
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            padding: 0.6rem 1.2rem !important;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+        .nav-link:hover {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+        }
+        .btn-primary {
+            background: linear-gradient(145deg, var(--primary), var(--primary-light));
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+        .btn-outline-light {
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 50px;
+            color: white;
+        }
+        .service-icon {
+            width: 60px; height: 60px;
+            background: linear-gradient(145deg, var(--primary), var(--primary-light));
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .section-title {
+            font-weight: 800;
+            color: var(--heading-color);
+            margin-bottom: 1rem;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e0e7ff, #fbcfe8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        footer {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--glass-border);
+        }
+        .form-control {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            border-radius: 16px;
+            padding: 0.8rem 1.2rem;
+        }
+        .form-control:focus {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+            color: white;
+        }
+        .form-control::placeholder { color: var(--muted-color); }
+        #backToTop {
+            position: fixed; bottom: 20px; left: 20px;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: var(--primary); color: white; border: none;
+            display: none; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 1000;
+        }
+        .wa-float {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 60px; height: 60px; border-radius: 50%;
+            background: #25d366; color: white; border: none;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+            z-index: 1000; transition: 0.3s;
+        }
+        .wa-float:hover { transform: scale(1.1); color: white; }
+    </style>
+</head>
+<body>
+
+<!-- شريط التنقل -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#"><i class="bi bi-star-fill me-2"></i>إنجاز برو</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#services">الخدمات</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">من نحن</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="py-5">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-left">
+                <h1 class="display-3 fw-bold" style="background: linear-gradient(135deg, #e0e7ff, #fbcfe8); -webkit-background-clip: text; background-clip: text; color: transparent;">حلول تقنية ومكتبية متكاملة</h1>
+                <p class="lead my-4 text-white-50">
+                    نُحوّل أفكارك إلى واقع رقمي. من تطوير المواقع والتطبيقات إلى برامج سطح المكتب، ومن خدمات Excel المتقدمة إلى الطباعة والتصميم وهوية العلامة التجارية. 
+                    <br><span class="fw-bold text-white">خبرة واسعة، إتقان في العمل، وأسعار تنافسية تضمن لك الأفضل.</span>
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="#contact" class="btn btn-primary btn-lg">تواصل معنا</a>
+                    <a href="#services" class="btn btn-outline-light btn-lg">خدماتنا</a>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="glass-card p-4 text-center">
+                    <i class="bi bi-code-square" style="font-size: 12rem; color: rgba(255,255,255,0.2);"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- الخدمات -->
+<section id="services" class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">خدماتنا</h2>
+            <p class="text-white-50">نقدم حلولاً متكاملة تغطي احتياجاتك التقنية والمكتبية بأسعار منافسة</p>
+        </div>
+        <div class="row g-4">
+            <!-- خدمة 1 -->
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in-up">
+                <div class="glass-card p-4 h-100">
+                    <div class="service-icon"><i class="bi bi-code-slash"></i></div>
+                    <h4 class="fw-bold">تصميم وتطوير المواقع</h4>
+                    <p class="text-white-50">مواقع متجاوبة باستخدام HTML, CSS, JavaScript, Bootstrap.</p>
+                    <p class="fw-bold text-info">300,000 - 3,500,000 د.ع</p>
+                </div>
+            </div>
+            <!-- خدمة 2 -->
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="100">
+                <div class="glass-card p-4 h-100">
+                    <div class="service-icon"><i class="bi bi-window"></i></div>
+                    <h4 class="fw-bold">برامج سطح المكتب (EXE)</h4>
+                    <p class="text-white-50">برمجة برامج مخصصة باستخدام Python وواجهات Tkinter أو PyQt.</p>
+                    <p class="fw-bold text-info">350,000 - 1,200,000 د.ع</p>
+                </div>
+            </div>
+            <!-- خدمة 3 -->
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="200">
+                <div class="glass-card p-4 h-100">
+                    <div class="service-icon"><i class="bi bi-android2"></i></div>
+                    <h4 class="fw-bold">تطوير وتصميم تطبيقات APK</h4>
+                    <p class="text-white-50">تصميم وتطوير تطبيقات أندرويد احترافية، وتعديل التطبيقات حسب الطلب.</p>
+                    <p class="fw-bold text-info">650,000 - 7,500,000 د.ع</p>
+                </div>
+            </div>
+            <!-- خدمة 4 (جديد) -->
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="300">
+                <div class="glass-card p-4 h-100">
+                    <div class="service-icon"><i class="bi bi-puzzle-fill"></i></div>
+                    <h4 class="fw-bold">تصميم قوالب جاهزة حسب الطلب</h4>
+                    <p class="text-white-50">قوالب مواقع، تطبيقات، عروض تقديمية، وسائل تواصل اجتماعي، وغيرها بتصميم احترافي وحصري.</p>
+                    <p class="fw-bold text-info">50,000 - 500,000 د.ع</p>
+                </div>
+            </div>
+            <!-- خدمة 5 -->
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in-up">
+                <div class="glass-card p-4 h-100">
+                    <div class="service-icon"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+                    <h4 class="fw-bold">خدمات Excel و Word</h4>
+                    <p class="text-white-50">تصميم جداول محاسبية، دوال متقدمة، تنسيق بحوث وتقارير.</p>
+                    <p class="fw-bold text-info">5,000 - 30,000 د.ع</p>
+                </div>
+            </div>
+            <!-- خدمة 6 -->
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="100">
+                <div class="glass-card p-4 h-100">
+                    <div class="service-icon"><i class="bi bi-file-earmark-slides"></i></div>
+                    <h4 class="fw-bold">تصميم عروض PowerPoint</h4>
+                    <p class="text-white-50">عروض تقديمية احترافية للشركات والمشاريع الطلابية.</p>
+                    <p class="fw-bold text-info">15,000 - 50,000 د.ع</p>
+                </div>
+            </div>
+            <!-- خدمة 7 -->
+            <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="200">
+                <div class="glass-card p-4 h-100">
+                    <div class="service-icon"><i class="bi bi-printer"></i></div>
+                    <h4 class="fw-bold">الطباعة والتصميم</h4>
+                    <p class="text-white-50">طباعة ورقية، تصميم شعارات، بروشورات، هوية بصرية.</p>
+                    <p class="fw-bold text-info">حسب الطلب</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- من نحن -->
+<section id="about" class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10" data-aos="fade-up">
+                <div class="glass-card p-5">
+                    <div class="text-center">
+                        <div class="service-icon mx-auto"><i class="bi bi-people-fill"></i></div>
+                        <h2 class="section-title">من نحن</h2>
+                        <p class="lead text-white-50 mb-5">نحن فريق متخصص في الحلول التقنية والمكتبية، نعمل على تقديم خدمات احترافية بجودة عالية وأسعار تنافسية.</p>
+                    </div>
+                    
+                    <!-- الإحصائيات -->
+                    <div class="row g-4 text-center mb-5">
+                        <div class="col-md-4">
+                            <div class="glass-card p-4 h-100">
+                                <div class="stat-number">5+</div>
+                                <p class="text-white-50 mb-0">سنوات من الخبرة</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="glass-card p-4 h-100">
+                                <div class="stat-number">25+</div>
+                                <p class="text-white-50 mb-0">عميل سعيد</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="glass-card p-4 h-100">
+                                <div class="stat-number">30+</div>
+                                <p class="text-white-50 mb-0">مشروع مكتمل</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- المهارات والخبرات -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4 class="text-white mb-3"><i class="bi bi-code-slash me-2"></i>المهارات التقنية</h4>
+                            <ul class="list-unstyled text-white-50">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>HTML, CSS, JavaScript, Bootstrap</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Python, Flask, تطبيقات سطح المكتب</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>تطوير وتصميم تطبيقات APK</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-white mb-3"><i class="bi bi-briefcase-fill me-2"></i>خدمات مكتبية</h4>
+                            <ul class="list-unstyled text-white-50">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Excel (متقدم)، Word، PowerPoint</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>الطباعة والتصميم</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>تصميم القوالب الجاهزة والهويات البصرية</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- اتصل بنا -->
+<section id="contact" class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8" data-aos="fade-up">
+                <div class="glass-card p-5">
+                    <h2 class="section-title text-center">تواصل معنا</h2>
+                    <p class="text-center text-white-50 mb-4">للاستفسار أو طلب خدمة، املأ النموذج أدناه</p>
+                    
+                    <!-- ✅ تم تصحيح النموذج ليعمل مع Netlify -->
+                    <form name="contact" method="POST" data-netlify="true">
+                        <!-- حقل مخفي لتأكيد الدعم مع Netlify -->
+                        <input type="hidden" name="form-name" value="contact">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" name="name" class="form-control" placeholder="الاسم الكامل" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="email" name="email" class="form-control" placeholder="البريد الإلكتروني" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" name="subject" class="form-control" placeholder="الموضوع">
+                        </div>
+                        <div class="mb-3">
+                            <textarea name="message" rows="4" class="form-control" placeholder="رسالتك..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">إرسال الرسالة</button>
+                    </form>
+                    
+                    <hr class="my-4 bg-secondary">
+                    <div class="text-center">
+                        <p class="text-white-50"><i class="bi bi-envelope-fill me-2"></i>injazpro2026@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-4 text-white text-center">
+    <div class="container">
+        <p class="mb-0">جميع الحقوق محفوظة &copy; إنجاز برو 2026</p>
+    </div>
+</footer>
+
+<!-- زر العودة للأعلى -->
+<button id="backToTop"><i class="bi bi-arrow-up"></i></button>
+
+<!-- زر واتساب عائم -->
+<a href="https://wa.me/9647807717727" target="_blank" class="wa-float" title="تواصل عبر واتساب">
+    <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => backToTop.style.display = window.scrollY > 300 ? 'flex' : 'none');
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
